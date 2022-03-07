@@ -1,0 +1,16 @@
+
+
+> En la función getArray se instancia el array, esto se hace mediante un arreglo de tipo char llamado “tamano” (no sabía que no se podía escribir ñ) de un tamaño de 30 espacios, mientras que la otra variable es de tipo int y se llama “cantidad”, cantidad representa los valores que ingresará el usuario para el arreglo.  
+
+> Se comienza con un condicional que evalúa que se haya recibido algo desde el teclado usando fgets, en donde se comienzan a colocar los caracteres en la variable tamaño, luego su tamaño, stdin que indica que los caracteres a poner provienen del teclado y finalmente también se evalúa el caso en el que no se ingrese nada, que lanzaría un NULL. La siguiente línea, en donde se encuentra strlen indica que el final de la cadena será el enter que presionará el usuario.
+
+> Se establece otro condicional usando sscanf, que convertirá la cadena de caracteres indicada por tamano a enteros (%d) y la conversión quedará guardada en la dirección de la variable cantidad. Al pasar estos condicionales, se reemplazan los valores del struct dado en initArray y se abre un espacio de memoria gracias a malloc, multiplicando par->size (tamaño del arreglo) por sizeof (int) (tamaño del tipo de datos a ingresar). Ya con el espacio de memoria seleccionado, se abre un ciclo que tiene como límite el tamaño del arreglo (parr->size), en donde se vuelve a recibir lo que se escriba en el teclado con fgets, se establece el enter como la finalización del array, se pasan los datos a enteros con sscanf y se almacena el valor ingresado en el puntero pdata.
+
+> En arrayCommon se establecen múltiples variables de tipo int, de las cuales size y counter se inicializan en 0. i y j serán útiles para los ciclos for más adelante y v1 y v2 almacenarán valores temporales. En la siguiente línea se instanció un array de 10 espacios en los cuales se guardan -1 temporalmente. 
+
+> Se le da el tamaño de 0 al arreglo para comenzar, usando el entero size recién creado.
+
+> Se comienza un ciclo for usando la variable i que recorrerá el primer array, mientras que el segundo ciclo iniciado más abajo con la variable j recorrerá en segundo array. Al estar en el primer espacio de ambos arrays, se almacenan sus valores en las variables v1 y v2 respectivamente. Luego se establece un condicional en donde se evalúa si los valores almacenados en v1 y v2 son iguales, dentro de este condicional se declara una variable llamada “condicional” que servirá en el siguiente ciclo para indicar la validez del valor (entendiendo validez como que el número esté en ambos arrays). El posterior ciclo for recorre todo el array “valores”, luego un condicional if que evalúa si hay algún elemento igual, en este caso, al índice se le asigna el valor del total de espacios del array (h=10) y el valor de “condicional” cambia a -1. En caso no hallar elementos iguales, está el otro condicional if que establece que se siga leyendo el array y guardando sus valores, “condicional” no cambia (se queda en 0) y el size del arreglo y el counter van aumentando en 1.
+
+> Finalizado este ciclo, se procede a abrir un espacio en la memoria, como se hizo anteriormente mediante malloc, esta vez multiplicando size del arreglo por el tamaño del tipo de variable (sizeof(int)). Teniendo el espacio en la memoria, se abre un ciclo for que le da los valores del array “valores” al array final.
+
